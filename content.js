@@ -1,9 +1,9 @@
 function injectSidebar() {
-    if (document.getElementById("chess-ext-sidebar")) return; // Sidebar already exists
+    if (document.getElementById("chess-review-sidebar")) return; // Sidebar already exists
 
     const sidebar = document.createElement("div");
-    sidebar.id = "chess-ext-sidebar";
-    siderbar.innerHTML = `
+    sidebar.id = "chess-review-sidebar";
+    sidebar.innerHTML = `
         <h3> Game Reviewer </h3>
         <button id="analyze-game-btn"> Analyze Game </button>
         <pre id="analysis-results">Reviewing...</pre>
@@ -11,7 +11,7 @@ function injectSidebar() {
     
     document.body.appendChild(sidebar);
 
-    document.getElementById("analyze-game-btn").addEventListener("click", analyzeGame);
+    document.getElementById("analyze-btn").addEventListener("click", analyzeGame);
 }
 
 function getMoves() {
