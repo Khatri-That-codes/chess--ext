@@ -1,3 +1,13 @@
+function loadChessJS(callback) {
+  if (window.Chess) return callback();
+
+  const script = document.createElement("script");
+  script.src = "https://unpkg.com/chess.js@1.0.0/chess.min.js";
+  script.onload = callback;
+  document.head.appendChild(script);
+}
+
+
 function injectSidebar() {
     if (document.getElementById("chess-review-sidebar")) return; // Sidebar already exists
 
@@ -33,17 +43,22 @@ function buildPGN(moves) {
 
 // Analyze the game by sending moves to the background script
 function analyzeGame() {
-  const moves = getMoves();
-  const pgn = buildPGN(moves);
+  loadChessJS(() => {
+    const moves = getMoves();
+    const positions = generatePositions(moves);
 
-  document.getElementById("analysis-output").textContent =
-    "Analyzing...\n\n" + pgn;
+    document.getElementById("analysis-output").textContent =
+      positions
+        .map(p => `${p.moveNumber}. ${p.san}\n${p.fenAfter}`)
+        .join("\n\n");
 
-  chrome.runtime.sendMessage({
-    type: "ANALYZE_GAME",
-    pgn
+    chrome.runtime.sendMessage({
+      type: "ANALYZE_GAME",
+      positions
+    });
   });
 }
+
 
 
 //auto inject sidebar on page load
@@ -58,4 +73,31 @@ function waitForLichess() {
 }
 
 waitForLichess();
+
+
+function generatePositions(moves) {
+  const chess = new Chess();
+  const positions = [];
+
+  for (let i = 0; i < moves.length; i++) {
+    const move = moves[i];
+
+    positions.push({
+      moveNumber: i + 1,
+      san: move,
+      fenBefore: chess.fen()
+    });
+
+    const result = chess.move(move, { sloppy: true });
+
+    if (!result) {
+      console.warn("Illegal move:", move);
+      break;
+    }
+
+    positions[positions.length - 1].fenAfter = chess.fen();
+  }
+
+  return positions;
+}
 
