@@ -1,18 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Lichess Game Reviewer",
-  "version": "0.1",
+  "name": "Chess Game Analyzer",
+  "version": "1.0",
   "description": "Post-game Chess Analysis and Review Tool",
-  "permissions": ["scripting"],
-  "host_permissions": ["https://lichess.org/*"],
-  "background": {
-    "service_worker": "background.js"
+  "permissions": ["scripting", "sidePanel", "activeTab"],
+  "host_permissions": ["https://lichess.org/*", "https://www.chess.com/*"],
+
+  "action": {
+    "default_title": "Open Analysis Sidebar"
   },
-  "content_scripts": [
-    {
-      "matches": ["https://lichess.org/*"],
-      "js": ["content.js"],
-      "css": ["sidebar.css"]
-    }
-  ]
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  }
 }
