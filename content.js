@@ -1,4 +1,4 @@
-functioninjectSidebar() {
+function injectSidebar() {
     if (document.getElementById("chess-ext-sidebar")) return; // Sidebar already exists
 
     const sidebar = document.createElement("div");
@@ -57,3 +57,5 @@ observer.observe(document.body, {
   childList: true,
   subtree: true
 });
+
+
