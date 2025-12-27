@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Lichess Game Reviewer",
   "version": "0.1",
-  "description": "Post-game Chess Anaylsis and Review Tool",
-  "permissions": ["scripting", "runtime"],
+  "description": "Post-game Chess Analysis and Review Tool",
+  "permissions": ["scripting"],
   "host_permissions": ["https://lichess.org/*"],
   "background": {
     "service_worker": "background.js"
