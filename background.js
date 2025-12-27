@@ -1,5 +1,5 @@
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg.type === "ANALYZE_GAME") {
-    console.log("Received PGN:", msg.pgn);
-  }
+console.log("Service worker loaded");
+
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  console.log("Message received:", msg);
 });
