@@ -47,15 +47,15 @@ function analyzeGame() {
 
 
 //auto inject sidebar on page load
-const observer = new MutationObserver(() => {
-  if (document.querySelector("move")) {
-    injectSidebar();
-  }
-});
+function waitForLichess() {
+  const interval = setInterval(() => {
+    const moveList = document.querySelector("move");
+    if (moveList) {
+      injectSidebar();
+      clearInterval(interval);
+    }
+  }, 500);
+}
 
-observer.observe(document.body, {
-  childList: true,
-  subtree: true
-});
-
+waitForLichess();
 
