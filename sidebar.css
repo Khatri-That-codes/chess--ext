@@ -1,0 +1,25 @@
+#chess-review-sidebar {
+  position: fixed;
+  right: 0;
+  top: 60px;
+  width: 260px;
+  height: 60%;
+  background: #1e1e1e;
+  color: #fff;
+  z-index: 9999;
+  padding: 10px;
+  font-family: sans-serif;
+  box-shadow: -2px 0 6px rgba(0,0,0,0.5);
+}
+
+#chess-review-sidebar button {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+#analysis-output {
+  font-size: 12px;
+  white-space: pre-wrap;
+}
