@@ -3,7 +3,7 @@
   "name": "Lichess Game Reviewer",
   "version": "0.1",
   "description": "Post-game Chess Anaylsis and Review Tool",
-  "permissions": ["scripting"],
+  "permissions": ["scripting", "runtime"],
   "host_permissions": ["https://lichess.org/*"],
   "background": {
     "service_worker": "background.js"
